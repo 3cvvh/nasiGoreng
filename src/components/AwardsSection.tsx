@@ -6,7 +6,7 @@ const achievements = [
     title: "Juara Harapan 1",
     subtitle: "LKS SMK Tingkat Kabupaten · Web Technology",
     detail:
-      "Membangun sistem informasi berbasis web dari nol dengan antarmuka dinamis dan manajemen database efisien menggunakan Laravel dan MySQL.",
+      "Membangun LMS(learning management System) berbasis web dari nol dengan antarmuka dinamis dan manajemen database efisien menggunakan Laravel dan MySQL.",
     icon: Trophy,
   },
   {
