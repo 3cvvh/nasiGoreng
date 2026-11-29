@@ -161,9 +161,7 @@ export function subscribeAudioPreferences(listener: () => void) {
   };
 }
 
-export function saveAudioPreferences(
-  preferences: PortfolioAudioPreferences,
-) {
+export function saveAudioPreferences(preferences: PortfolioAudioPreferences) {
   cachedPreferences = { ...preferences };
   const storage = getStorage();
   if (storage) {
@@ -269,11 +267,7 @@ async function startSynthBgm(token: number) {
   }
 
   const scheduleBeat = () => {
-    if (
-      !synthBgmPlaying ||
-      token !== bgmToken ||
-      context.state !== "running"
-    ) {
+    if (!synthBgmPlaying || token !== bgmToken || context.state !== "running") {
       return;
     }
 
@@ -461,10 +455,7 @@ function playSynthSfx(effect: SoundEffect) {
     .catch(() => {});
 }
 
-export function playPortfolioSfx(
-  effect: SoundEffect,
-  force = false,
-) {
+export function playPortfolioSfx(effect: SoundEffect, force = false) {
   if (typeof window === "undefined") return;
   if (!force && !readAudioPreferences().sfxEnabled) return;
 

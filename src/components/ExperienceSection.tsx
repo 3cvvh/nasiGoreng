@@ -7,7 +7,7 @@ const experiences = [
     date: "2025",
     role: "Web Developer",
     description:
-      "Membuat sebuah website operasional gudang menggunakan payment gateway midtrans.",
+      "Membuat sebuah website operasional gudang yang menyediakan fitur payment gateway midtrans.",
     icon: BriefcaseBusiness,
   },
   {
