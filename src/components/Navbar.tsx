@@ -157,7 +157,7 @@ export default function Navbar({ activeScreen, onNavigate }: NavbarProps) {
                   playPortfolioSfx("navigation");
                   onNavigate(item.id);
                 }}
-                className={`p5-smooth group relative flex h-12 cursor-pointer flex-col items-center justify-center gap-0.5 border-t border-white/10 px-1 text-[9px] font-black uppercase tracking-[0.04em] transition duration-200 focus-visible:z-30 focus-visible:outline-2 focus-visible:outline-white lg:h-[4.25rem] lg:flex-row lg:justify-between lg:gap-2 lg:border-t-0 lg:px-4 lg:text-lg lg:italic lg:tracking-[0.08em] ${
+                className={`p5-smooth p5-desktop-menu-item group relative flex h-12 cursor-pointer flex-col items-center justify-center gap-0.5 border-t border-white/10 px-1 text-[9px] font-black uppercase tracking-[0.04em] transition duration-200 focus-visible:z-30 focus-visible:outline-2 focus-visible:outline-white lg:h-[4.25rem] lg:flex-row lg:justify-between lg:gap-2 lg:border-t-0 lg:px-4 lg:text-lg lg:italic lg:tracking-[0.08em] ${
                   isActive
                     ? "p5-menu-selected bg-red-600 text-white shadow-[5px_5px_0_#fff] lg:translate-x-2 lg:bg-white lg:text-black lg:shadow-[8px_0_0_#09090b]"
                     : "text-zinc-400 hover:bg-white hover:text-black lg:text-white/80"

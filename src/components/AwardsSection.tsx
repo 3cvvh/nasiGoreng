@@ -13,7 +13,7 @@ const achievements = [
     type: "Beasiswa · 2026",
     title: "Beasiswa Vokasi",
     subtitle: "Telkom University",
-    detail: "",
+    detail: "Penerima beasiswa Unggulan vokasi telkom university",
     icon: Award,
   },
   {

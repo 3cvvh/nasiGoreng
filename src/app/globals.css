@@ -199,6 +199,87 @@ html {
   }
 }
 
+.p5-desktop-menu-item > span {
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .p5-reveal {
+    animation: p5-desktop-reveal 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .p5-character-step {
+    animation: p5-character-desktop-idle 3.8s ease-in-out infinite;
+  }
+
+  .p5-desktop-menu-item:not(.p5-menu-selected)::before {
+    position: absolute;
+    inset: -20% -35%;
+    z-index: 0;
+    background: linear-gradient(
+      108deg,
+      transparent 42%,
+      rgb(220 38 38 / 78%) 46% 58%,
+      white 59% 61%,
+      transparent 66%
+    );
+    content: "";
+    pointer-events: none;
+    transform: translateX(-120%) skewX(-18deg);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .p5-desktop-menu-item:not(.p5-menu-selected):hover::before,
+  .p5-desktop-menu-item:not(.p5-menu-selected):focus-visible::before {
+    transform: translateX(120%) skewX(-18deg);
+  }
+
+  .p5-desktop-menu-item:not(.p5-menu-selected):hover {
+    translate: 0.35rem 0;
+  }
+
+  .p5-card-motion:hover {
+    rotate: 0.55deg;
+    translate: 0 -0.25rem;
+  }
+}
+
+@keyframes p5-desktop-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(1.25rem, 0, 0) skewX(-3deg) scale(0.985);
+  }
+
+  72% {
+    opacity: 1;
+    transform: translate3d(-0.2rem, 0, 0) skewX(0.5deg) scale(1.005);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) skewX(0) scale(1);
+  }
+}
+
+@keyframes p5-character-desktop-idle {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+
+  46% {
+    translate: 0 -0.3rem;
+    rotate: -1deg;
+  }
+
+  54% {
+    translate: 0 -0.42rem;
+    rotate: 1deg;
+  }
+}
+
 @keyframes p5-character-snap {
   from {
     opacity: 0.4;
