@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #09090b;
+  --foreground: #fafafa;
 }
 
 @theme inline {
@@ -12,15 +12,421 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+html {
+  min-width: 320px;
+}
+
+.p5-cut {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 1rem) 0,
+    100% 1rem,
+    100% 100%,
+    1rem 100%,
+    0 calc(100% - 1rem)
+  );
+}
+
+.p5-stage {
+  isolation: isolate;
+  perspective: 1400px;
+}
+
+.p5-stage::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 5px,
+    rgb(255 255 255 / 3%) 6px
+  );
+  background-size: 100% 8px;
+  content: "";
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.p5-hover {
+  box-shadow: 4px 4px 0 #fff;
+}
+
+.p5-hover:hover {
+  box-shadow: 6px 6px 0 #fff;
+  transform: translate(-2px, -2px);
+}
+
+.p5-halftone {
+  background-image: radial-gradient(
+    circle,
+    rgb(255 255 255 / 28%) 1px,
+    transparent 1.5px
+  );
+  background-size: 8px 8px;
+}
+
+.p5-character-step {
+  filter: drop-shadow(5px 5px 0 #09090b);
+  transform-origin: bottom center;
+  animation: p5-character-idle 4.4s ease-in-out infinite;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.p5-nav-marker-track,
+.p5-smooth {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.p5-character-snap {
+  animation: p5-character-snap 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: bottom center;
+}
+
+.p5-mobile-marker {
+  transform-origin: bottom center;
+  animation: p5-marker-enter 420ms cubic-bezier(0.16, 1.4, 0.4, 1) both;
+}
+
+.p5-profile-emblem {
+  animation: p5-emblem-float 4.6s ease-in-out infinite;
+}
+
+.p5-record-playing {
+  animation: p5-record-spin 3.2s linear infinite;
+}
+
+.p5-ambient-slash {
+  animation: p5-ambient-sweep 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: center;
+}
+
+.p5-menu-selected {
+  isolation: isolate;
+  overflow: hidden;
+  animation: p5-menu-impact 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.p5-menu-selected > span {
+  position: relative;
+  z-index: 1;
+}
+
+.p5-menu-selected::after {
+  position: absolute;
+  inset: -50% -70%;
+  z-index: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgb(220 38 38 / 80%) 47%,
+    rgb(255 255 255 / 95%) 50%,
+    transparent 58%
+  );
+  content: "";
+  pointer-events: none;
+  transform: translateX(-120%) skewX(-18deg);
+  animation: p5-menu-slash 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.p5-enter-forward {
+  animation: p5-enter-forward 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  backface-visibility: hidden;
+}
+
+.p5-enter-backward {
+  animation: p5-enter-backward 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  backface-visibility: hidden;
+}
+
+.p5-enter-forward::after,
+.p5-enter-backward::after {
+  position: absolute;
+  inset: -8% 0;
+  z-index: 5;
+  background: linear-gradient(
+    108deg,
+    transparent 37%,
+    rgb(220 38 38 / 72%) 44% 51%,
+    white 52% 54%,
+    transparent 61%
+  );
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+.p5-enter-forward::after {
+  animation: p5-screen-slash-forward 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.p5-enter-backward::after {
+  animation: p5-screen-slash-backward 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.p5-reveal {
+  animation: p5-reveal 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.p5-slice {
+  animation: p5-slice 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: bottom left;
+}
+
+.p5-project-drop {
+  animation: p5-project-drop 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top center;
+}
+
+.p5-card-motion {
+  transform-origin: center;
+  transition-property:
+    translate, rotate, transform, box-shadow, border-color, background-color,
+    color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .p5-card-motion:hover {
+    rotate: 0.25deg;
+  }
+}
+
+@keyframes p5-character-snap {
+  from {
+    opacity: 0.4;
+    scale: 0.94 0.9;
+    rotate: -3deg;
+  }
+
+  72% {
+    opacity: 1;
+    scale: 1.025 1.015;
+    rotate: 1deg;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+@keyframes p5-character-idle {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -0.35rem;
+  }
+}
+
+@keyframes p5-marker-enter {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    rotate: -12deg;
+    translate: 0 0.75rem;
+  }
+
+  68% {
+    opacity: 1;
+    scale: 1.14;
+    rotate: 5deg;
+    translate: 0 -0.2rem;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+    translate: 0 0;
+  }
+}
+
+@keyframes p5-emblem-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -0.45rem;
+  }
+}
+
+@keyframes p5-record-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes p5-ambient-sweep {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translateX(-8%) rotate(28deg);
+  }
+
+  50% {
+    opacity: 0.65;
+    transform: translateX(8%) rotate(28deg);
+  }
+}
+
+@keyframes p5-menu-impact {
+  from {
+    scale: 0.985 0.94;
+  }
+
+  72% {
+    scale: 1.015 1.025;
+  }
+
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes p5-menu-slash {
+  from {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+
+  to {
+    transform: translateX(120%) skewX(-18deg);
+  }
+}
+
+@keyframes p5-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.1rem, 0) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes p5-slice {
+  from {
+    opacity: 0;
+    transform: translate3d(-2rem, 0, 0) rotate(-12deg) scale(0.86);
+  }
+
+  72% {
+    opacity: 1;
+    transform: translate3d(0.15rem, 0, 0) rotate(-4deg) scale(1.025);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(-6deg) scale(1);
+  }
+}
+
+@keyframes p5-project-drop {
+  from {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    opacity: 0;
+    transform: translate3d(0, -0.65rem, 0) scaleY(0.92);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate3d(0, 0.06rem, 0) scaleY(1.01);
+  }
+
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+}
+
+@keyframes p5-enter-forward {
+  from {
+    opacity: 0;
+    transform: translate3d(2rem, 0, 0) rotateY(-3deg) scale(0.99);
+  }
+
+  72% {
+    opacity: 1;
+    transform: translate3d(-0.25rem, 0, 0) rotateY(0.4deg) scale(1.003);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(0) scale(1);
+  }
+}
+
+@keyframes p5-enter-backward {
+  from {
+    opacity: 0;
+    transform: translate3d(-2rem, 0, 0) rotateY(3deg) scale(0.99);
+  }
+
+  72% {
+    opacity: 1;
+    transform: translate3d(0.25rem, 0, 0) rotateY(-0.4deg) scale(1.003);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(0) scale(1);
+  }
+}
+
+@keyframes p5-screen-slash-forward {
+  from {
+    opacity: 0;
+    transform: translateX(-125%) skewX(-18deg);
+  }
+
+  24% {
+    opacity: 0.72;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(125%) skewX(-18deg);
+  }
+}
+
+@keyframes p5-screen-slash-backward {
+  from {
+    opacity: 0;
+    transform: translateX(125%) skewX(18deg);
+  }
+
+  24% {
+    opacity: 0.72;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(-125%) skewX(18deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
