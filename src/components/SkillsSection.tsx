@@ -4,7 +4,7 @@ const categories = [
   {
     title: "Web Development",
     icon: Braces,
-    skills: ["HTML", "CSS", "JavaScript"],
+    skills: ["HTML", "CSS", "JavaScript","apalah"],
   },
   {
     title: "Backend & Database",
